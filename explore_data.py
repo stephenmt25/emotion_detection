@@ -1,3 +1,4 @@
+import argparse
 import os
 import cv2
 import matplotlib.pyplot as plt
@@ -73,6 +74,8 @@ def explore_dataset(dataset_path):
     plt.show()
 
 if __name__ == '__main__':
-    # The dataset path is hardcoded to avoid issues with spaces in the path.
-    dataset_path = r"C:\Users\stevo\CV PROJECT\UTKFace"
-    explore_dataset(dataset_path)
+    parser = argparse.ArgumentParser(description="Preview the UTKFace dataset and its age distribution.")
+    parser.add_argument('--dataset-path', default=os.environ.get("UTKFACE_DIR", "UTKFace"),
+                        help="Path to the extracted UTKFace folder.")
+    args = parser.parse_args()
+    explore_dataset(args.dataset_path)

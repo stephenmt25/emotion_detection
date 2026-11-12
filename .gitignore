@@ -1,0 +1,13 @@
+# Dataset (download separately, see README)
+UTKFace/
+
+# Training and evaluation outputs
+outputs/
+*.keras
+*.h5
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
